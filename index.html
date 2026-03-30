@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tri Wash Solutions | Pressure Washing & Window Cleaning</title>
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --blue: #1b4d7a;
+      --blue-light: #2a6fa8;
+      --blue-pale: #e8f1f8;
+      --accent: #2e86c1;
+      --white: #ffffff;
+      --gray-50: #f7f9fb;
+      --gray-100: #eef2f6;
+      --gray-200: #d5dce4;
+      --gray-600: #5a6a7a;
+      --gray-800: #2c3e50;
+      --gray-900: #1a252f;
+      --radius: 12px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      color: var(--gray-800);
+      line-height: 1.6;
+      background: var(--white);
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0 24px;
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--blue);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+      cursor: pointer;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--gray-600);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--blue);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--blue-pale);
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .social-links a:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .social-links a:hover svg {
+      fill: var(--white);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .mobile-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--gray-800);
+      margin: 5px 0;
+      transition: 0.3s;
+    }
+
+    /* PAGE SYSTEM */
+    .page {
+      display: none;
+      min-height: calc(100vh - 64px);
+      padding-top: 64px;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 80px 24px;
+      text-align: center;
+      background: linear-gradient(170deg, var(--blue-pale) 0%, var(--white) 60%);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      color: var(--gray-900);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--gray-600);
+      max-width: 540px;
+      margin: 0 auto 32px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--blue);
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.2s, transform 0.15s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      background: var(--blue-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--blue);
+      border: 2px solid var(--blue);
+      margin-left: 12px;
+    }
+
+    .btn-outline:hover {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 80px 24px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--gray-600);
+      font-size: 1.05rem;
+    }
+
+    /* SERVICES */
+    .services-section {
+      background: var(--gray-50);
+    }
+
+    .services-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      transition: box-shadow 0.25s, transform 0.2s;
+    }
+
+    .service-card:hover {
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      transform: translateY(-3px);
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--blue-pale);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      font-size: 1.5rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--gray-900);
+    }
+
+    .service-card p {
+      color: var(--gray-600);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* ABOUT */
+    .about-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .about-content p {
+      font-size: 1.1rem;
+      color: var(--gray-600);
+      margin-bottom: 16px;
+    }
+
+    .about-highlight {
+      background: var(--blue-pale);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 24px 28px;
+      margin-top: 24px;
+      text-align: left;
+    }
+
+    .about-highlight p {
+      font-size: 1.05rem;
+      color: var(--gray-800);
+      margin: 0;
+      font-weight: 500;
+    }
+
+    /* WHY US */
+    .why-section {
+      background: var(--gray-50);
+    }
+
+    .why-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+      text-align: center;
+    }
+
+    .why-item h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      color: var(--gray-900);
+    }
+
+    .why-item p {
+      font-size: 0.9rem;
+      color: var(--gray-600);
+    }
+
+    .why-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--blue-pale);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      font-size: 1.3rem;
+    }
+
+    /* INFO PAGES (Surface Cleaning & Window Cleaning) */
+    .info-page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+
+    .info-page h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--gray-900);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .info-page .subtitle {
+      text-align: center;
+      color: var(--gray-600);
+      font-size: 1.1rem;
+      margin-bottom: 48px;
+    }
+
+    .info-block {
+      margin-bottom: 40px;
+    }
+
+    .info-block h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .info-block p {
+      font-size: 1.05rem;
+      color: var(--gray-600);
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .info-block ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .info-block ul li {
+      padding: 8px 0;
+      padding-left: 28px;
+      position: relative;
+      color: var(--gray-600);
+      font-size: 1.02rem;
+    }
+
+    .info-block ul li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 14px;
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .info-cta {
+      text-align: center;
+      background: var(--blue-pale);
+      border-radius: var(--radius);
+      padding: 40px 28px;
+      margin-top: 48px;
+    }
+
+    .info-cta h3 {
+      font-size: 1.4rem;
+      color: var(--gray-900);
+      margin-bottom: 12px;
+    }
+
+    .info-cta p {
+      color: var(--gray-600);
+      margin-bottom: 20px;
+    }
+
+    /* CONTACT */
+    .contact-content {
+      max-width: 550px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-content > p {
+      font-size: 1.05rem;
+      color: var(--gray-600);
+      margin-bottom: 28px;
+    }
+
+    .contact-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.1rem;
+      color: var(--gray-800);
+      font-weight: 500;
+    }
+
+    .contact-item .icon {
+      width: 40px;
+      height: 40px;
+      background: var(--blue-pale);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .contact-item a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .contact-item a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-socials {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .contact-socials a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: var(--blue-pale);
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .contact-socials a:hover {
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    .contact-socials a:hover svg {
+      fill: var(--white);
+    }
+
+    /* INBOX / FORM */
+    .inbox-section {
+      background: var(--gray-50);
+    }
+
+    .inbox-form {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 40px 36px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--gray-800);
+      margin-bottom: 6px;
+    }
+
+    .form-group label .required {
+      color: #e74c3c;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--gray-800);
+      background: var(--white);
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(46, 134, 193, 0.12);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-group select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235a6a7a' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-submit {
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    .form-submit .btn {
+      padding: 14px 48px;
+      font-size: 1.05rem;
+    }
+
+    .form-note {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--gray-600);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--gray-900);
+      color: rgba(255, 255, 255, 0.6);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: var(--white);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .footer-socials a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      transition: background 0.2s;
+    }
+
+    .footer-socials a:hover {
+      background: var(--accent);
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .mobile-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        padding: 16px 24px;
+        gap: 16px;
+        border-bottom: 1px solid var(--gray-200);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .social-links {
+        justify-content: center;
+      }
+
+      .hero {
+        padding: 60px 20px;
+      }
+
+      .btn-outline {
+        margin-left: 0;
+        margin-top: 8px;
+      }
+
+      .hero .btn-group {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .section {
+        padding: 60px 20px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-socials {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .inbox-form {
+        padding: 28px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a class="logo" onclick="showPage('home')">Tri <span>Wash</span> Solutions</a>
+      <button class="mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a onclick="showPage('home')" data-page="home">Home</a></li>
+        <li><a onclick="showPage('services')" data-page="services">Services</a></li>
+        <li><a onclick="showPage('surface-cleaning')" data-page="surface-cleaning">Surface Cleaning</a></li>
+        <li><a onclick="showPage('window-cleaning')" data-page="window-cleaning">Window Cleaning</a></li>
+        <li><a onclick="showPage('contact')" data-page="contact">Contact</a></li>
+        <li class="social-links">
+          <a href="https://www.instagram.com/triwashsolutions/" target="_blank" rel="noopener noreferrer" title="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#2a6fa8"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61576495137895" target="_blank" rel="noopener noreferrer" title="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#2a6fa8"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ==================== HOME PAGE ==================== -->
+  <div class="page active" id="page-home">
+    <!-- HERO -->
+    <section class="hero">
+      <h1>Your Property, <em>Our Priority</em></h1>
+      <p>Professional pressure washing and window cleaning services that make your home or business look brand new.</p>
+      <div class="btn-group">
+        <a class="btn" onclick="showPage('contact')">Get a Free Quote</a>
+        <a class="btn btn-outline" onclick="showPage('services')">Our Services</a>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <div class="section">
+      <div class="section-title">
+        <h2>About Us</h2>
+        <p>The team behind Tri Wash Solutions</p>
+      </div>
+      <div class="about-content">
+        <p>Tri Wash Solutions is a local pressure washing and window cleaning business built on hard work, reliability, and attention to detail. We take pride in every job and treat your property like it's our own.</p>
+        <p>We show up on time, communicate clearly, and don't leave until the work is done right. Our goal is simple: make your property look its absolute best.</p>
+        <div class="about-highlight">
+          <p>Tri Wash Solutions is proudly run by a group of dedicated teenage boys working hard to save up for college. When you hire us, you're supporting young entrepreneurs who care about doing great work and building a future through honest effort.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHY US -->
+    <div class="section why-section">
+      <div class="section-title">
+        <h2>Why Choose Us</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-icon">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#2a6fa8" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Trustworthy</h3>
+          <p>Honest pricing with no hidden fees. We do what we say we'll do.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#2a6fa8" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+          </div>
+          <h3>Quality Results</h3>
+          <p>We pay attention to details and don't cut corners on any job.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#2a6fa8" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <h3>Friendly Service</h3>
+          <p>We're easy to work with and always respectful of your property.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#2a6fa8" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>Reliable & Punctual</h3>
+          <p>We show up on time and get the job done when we say we will.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SERVICES PAGE ==================== -->
+  <div class="page" id="page-services">
+    <div class="section services-section">
+      <div class="section-title">
+        <h2>Our Services</h2>
+        <p>Quality work at honest prices</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" color="#2a6fa8"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+          </div>
+          <h3>Driveway Cleaning</h3>
+          <p>Remove built-up dirt, oil stains, mold, and grime from your driveway. We restore concrete, pavers, and stone to looking fresh and clean.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" color="#2a6fa8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
+          </div>
+          <h3>Window Cleaning</h3>
+          <p>Crystal-clear windows inside and out. We carefully clean every pane, leaving your home bright and streak-free.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" color="#2a6fa8"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path d="M9 22V12h6v10"/></svg>
+          </div>
+          <h3>House Exterior Washing</h3>
+          <p>Siding, brick, stucco — we wash it all. Gentle yet effective pressure washing that removes dirt, algae, and mildew from your walls.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" color="#2a6fa8"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          </div>
+          <h3>Porch & Patio Cleaning</h3>
+          <p>Bring your outdoor living spaces back to life. We clean porches, patios, decks, and walkways so they look inviting again.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" color="#2a6fa8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <h3>Fence & Deck Washing</h3>
+          <p>Restore the natural look of your wooden or vinyl fences and decks. We remove weathering, green buildup, and stains with care.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" color="#2a6fa8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>Custom Jobs</h3>
+          <p>Have something specific in mind? Reach out and we'll work with you to find the right solution for your cleaning needs.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" style="text-align:center;">
+      <p style="font-size:1.1rem;color:var(--gray-600);margin-bottom:20px;">Want to learn more about the benefits of our services?</p>
+      <a class="btn" onclick="showPage('surface-cleaning')">Why Surface Cleaning?</a>
+      <a class="btn btn-outline" onclick="showPage('window-cleaning')">Why Window Cleaning?</a>
+    </div>
+  </div>
+
+  <!-- ==================== SURFACE CLEANING PAGE ==================== -->
+  <div class="page" id="page-surface-cleaning">
+    <div class="info-page">
+      <h1>Why You Should Get Surface Cleaning Done</h1>
+      <p class="subtitle">Protect your property, boost your curb appeal, and save money in the long run.</p>
+
+      <div class="info-block">
+        <h2>
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#2a6fa8" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Protect Your Investment
+        </h2>
+        <p>Your home is one of the biggest investments you'll ever make. Over time, dirt, mold, mildew, algae, and grime build up on surfaces like driveways, siding, patios, and walkways. If left untreated, these contaminants don't just look bad — they actively break down your surfaces, causing cracks, discoloration, and costly repairs.</p>
+        <p>Regular surface cleaning removes these harmful substances before they cause permanent damage, extending the life of your concrete, brick, wood, and siding by years.</p>
+      </div>
+
+      <div class="info-block">
+        <h2>
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#2a6fa8" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path d="M9 22V12h6v10"/></svg>
+          Boost Your Curb Appeal
+        </h2>
+        <p>First impressions matter. Whether you're welcoming guests, listing your home for sale, or simply taking pride in your property, a clean exterior makes a dramatic difference. Pressure washing can make surfaces look brand new in just hours — no painting or renovating needed.</p>
+        <p>Studies show that pressure washing a home's exterior can increase property value by 5–10%. That's a significant return on a small investment.</p>
+      </div>
+
+      <div class="info-block">
+        <h2>
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#2a6fa8" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+          Health & Safety Benefits
+        </h2>
+        <p>Mold, mildew, and algae aren't just ugly — they can be hazardous. Algae and mildew on walkways and patios create slippery surfaces that are a fall risk, especially when wet. Mold spores around your home can trigger allergies and respiratory issues for your family.</p>
+        <p>Surface cleaning eliminates these hazards, making your outdoor spaces safer and healthier for everyone.</p>
+      </div>
+
+      <div class="info-block">
+        <h2>
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#2a6fa8" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Save Money Long-Term
+        </h2>
+        <p>Replacing a driveway can cost thousands of dollars. Repainting a house is expensive and time-consuming. Regular surface cleaning is a fraction of the cost and prevents the buildup that leads to these expensive fixes. Think of it as routine maintenance — like an oil change for your property.</p>
+      </div>
+
+      <div class="info-block">
+        <h2>
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#2a6fa8" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          Common Surfaces We Clean
+        </h2>
+        <ul>
+          <li>Driveways and sidewalks</li>
+          <li>House siding (vinyl, brick, stucco)</li>
+          <li>Patios, porches, and decks</li>
+          <li>Fences (wood and vinyl)</li>
+          <li>Retaining walls</li>
+          <li>Pool decks and outdoor entertainment areas</li>
+        </ul>
+      </div>
+
+      <div class="info-cta">
+        <h3>Ready to see the difference?</h3>
+        <p>Get a free, no-obligation quote from Tri Wash Solutions today.</p>
+        <a class="btn" onclick="showPage('contact')">Get Your Free Quote</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== WINDOW CLEANING PAGE ==================== -->
+  <div class="page" id="page-window-cleaning">
+    <div class="info-page">
+      <h1>Why You Should Get Window Cleaning Done</h1>
+      <p class="subtitle">Let the light in, protect your glass, and transform the look of your home.</p>
+
+      <div class="info-block">
+        <h2>
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#2a6fa8" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
+          More Natural Light
+        </h2>
+        <p>Dirty windows block more sunlight than you'd think. A layer of grime, dust, and water spots can reduce the amount of natural light entering your home by up to 40%. Clean windows flood your rooms with sunlight, making spaces feel bigger, brighter, and more welcoming.</p>
+        <p>More natural light also means less reliance on artificial lighting during the day — which can save you money on your energy bills.</p>
+      </div>
+
+      <div class="info-block">
+        <h2>
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#2a6fa8" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Protect Your Glass
+        </h2>
+        <p>Over time, contaminants like hard water minerals, oxidation, acid rain residue, and even insect droppings can etch into glass, causing permanent damage. Once glass is etched, the only fix is replacement — and that's expensive.</p>
+        <p>Regular window cleaning removes these corrosive substances before they cause lasting harm, keeping your windows clear and extending their lifespan significantly.</p>
+      </div>
+
+      <div class="info-block">
+        <h2>
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#2a6fa8" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path d="M9 22V12h6v10"/></svg>
+          Instant Curb Appeal
+        </h2>
+        <p>Windows are one of the first things people notice about a home. Sparkling clean windows make your entire property look polished and well-maintained. Whether you're hosting, selling, or just want your home to look its best, window cleaning delivers an immediate, visible transformation.</p>
+      </div>
+
+      <div class="info-block">
+        <h2>
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#2a6fa8" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+          Spot Problems Early
+        </h2>
+        <p>When we clean your windows, we're up close with every pane. This means we can spot potential issues like cracked seals, damaged frames, rotting sills, or failing caulking early — before they turn into big, expensive problems. Think of window cleaning as a checkup for your home's eyes.</p>
+      </div>
+
+      <div class="info-block">
+        <h2>
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#2a6fa8" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          How Often Should You Clean Your Windows?
+        </h2>
+        <p>For most homes, we recommend professional window cleaning at least twice a year — once in the spring and once in the fall. Homes near trees, busy roads, or construction zones may benefit from quarterly cleaning.</p>
+        <ul>
+          <li>Spring cleaning removes winter grime and pollen buildup</li>
+          <li>Fall cleaning clears summer dust and prepares for holiday season</li>
+          <li>Homes near trees may need more frequent cleaning due to sap and debris</li>
+          <li>Business storefronts benefit from monthly cleanings for the best impression</li>
+        </ul>
+      </div>
+
+      <div class="info-cta">
+        <h3>See the world more clearly</h3>
+        <p>Let us make your windows sparkle. Get a free quote today.</p>
+        <a class="btn" onclick="showPage('contact')">Get Your Free Quote</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONTACT PAGE ==================== -->
+  <div class="page" id="page-contact">
+    <div class="section">
+      <div class="section-title">
+        <h2>Get in Touch</h2>
+        <p>Ready for a cleaner property? Reach out for a free estimate.</p>
+      </div>
+      <div class="contact-content">
+        <div class="contact-methods">
+          <div class="contact-item">
+            <div class="icon">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#2a6fa8" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <a href="tel:+13368608426">(336) 860-8426</a>
+          </div>
+          <div class="contact-item">
+            <div class="icon">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#2a6fa8" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+            </div>
+            <a href="mailto:triwashservice@gmail.com">triwashservice@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-socials">
+          <a href="https://www.instagram.com/triwashsolutions/" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#2a6fa8"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            Instagram
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61576495137895" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#2a6fa8"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Facebook
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- INBOX FORM -->
+    <div class="section inbox-section">
+      <div class="section-title">
+        <h2>Request a Quote</h2>
+        <p>Fill out the form below and we'll get back to you as soon as possible.</p>
+      </div>
+      <form class="inbox-form" action="https://formsubmit.co/triwashservices@gmail.com" method="POST">
+        <!-- FormSubmit config -->
+        <input type="hidden" name="_subject" value="New Quote Request - Tri Wash Solutions">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" style="display:none">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name <span class="required">*</span></label>
+            <input type="text" name="First Name" required placeholder="John">
+          </div>
+          <div class="form-group">
+            <label>Last Name <span class="required">*</span></label>
+            <input type="text" name="Last Name" required placeholder="Smith">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email <span class="required">*</span></label>
+            <input type="email" name="Email" required placeholder="john@example.com">
+          </div>
+          <div class="form-group">
+            <label>Phone Number <span class="required">*</span></label>
+            <input type="tel" name="Phone" required placeholder="(336) 555-1234">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Address <span class="required">*</span></label>
+          <input type="text" name="Address" required placeholder="123 Main St, City, NC 27000">
+        </div>
+
+        <div class="form-group">
+          <label>Service(s) Needed <span class="required">*</span></label>
+          <div class="checkbox-group">
+            <label><input type="checkbox" name="Services" value="Driveway Cleaning"> Driveway Cleaning</label>
+            <label><input type="checkbox" name="Services" value="Window Cleaning"> Window Cleaning</label>
+            <label><input type="checkbox" name="Services" value="House Exterior Washing"> House Exterior Washing</label>
+            <label><input type="checkbox" name="Services" value="Porch & Patio Cleaning"> Porch & Patio Cleaning</label>
+            <label><input type="checkbox" name="Services" value="Fence & Deck Washing"> Fence & Deck Washing</label>
+            <label><input type="checkbox" name="Services" value="Custom Job"> Custom Job</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Additional Details</label>
+          <textarea name="Details" placeholder="Tell us more about the job — size of area, specific concerns, preferred dates, etc."></textarea>
+        </div>
+
+        <div class="form-submit">
+          <button type="submit" class="btn">Send Request</button>
+        </div>
+        <p class="form-note">We typically respond within 24 hours.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p><strong>Tri Wash Solutions</strong> &mdash; Pressure Washing & Window Cleaning</p>
+    <p style="margin-top: 6px;">&copy; 2026 Tri Wash Solutions. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="https://www.instagram.com/triwashsolutions/" target="_blank" rel="noopener noreferrer" title="Instagram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/profile.php?id=61576495137895" target="_blank" rel="noopener noreferrer" title="Facebook">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    function showPage(pageId) {
+      // Hide all pages
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      // Show target page
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+      // Update active nav link
+      document.querySelectorAll('.nav-links a[data-page]').forEach(a => {
+        a.classList.toggle('active', a.dataset.page === pageId);
+      });
+      // Close mobile menu
+      document.querySelector('.nav-links').classList.remove('open');
+      // Scroll to top
+      window.scrollTo(0, 0);
+    }
+  </script>
+
+</body>
+</html>
